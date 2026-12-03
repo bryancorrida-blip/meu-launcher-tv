@@ -9,7 +9,7 @@
     font-family: "LG Smart UI", "Segoe UI", Helvetica, Arial, sans-serif; }
   #amb { position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
     background-color: #2a3550;
-    -webkit-transition: background-color .7s; transition: background-color .7s; }
+    -webkit-transition: background-color .7s, opacity .5s; transition: background-color .7s, opacity .5s; }
   #veil { position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
     background: -webkit-linear-gradient(top, rgba(7,9,15,.50) 0%, rgba(7,9,15,.86) 48%, #07090f 82%);
     background: linear-gradient(to bottom, rgba(7,9,15,.50) 0%, rgba(7,9,15,.86) 48%, #07090f 82%); }
@@ -127,9 +127,62 @@
   .gn { margin-top: 12px; font-size: 18px; color: #9aa6c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
   .gf .gi { background: #fff; color: #0a0e18; -webkit-transform: scale(1.14); transform: scale(1.14); }
   .gf .gn { color: #fff; font-weight: 600; }
+
+  /* ===== fundo personalizado ===== */
+  .bg { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; opacity: 0;
+    background-repeat: no-repeat; background-position: center center;
+    -webkit-background-size: cover; background-size: cover;
+    -webkit-transition: opacity .8s; transition: opacity .8s; }
+  #veil { -webkit-transition: opacity .5s; transition: opacity .5s; }
+
+  /* ===== tela Personalizar ===== */
+  #pers { display: none; position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 6; }
+  #persbg { position: absolute; left: 0; top: 290px; width: 1280px; height: 430px;
+    background: -webkit-linear-gradient(top, rgba(7,9,15,0) 0%, rgba(7,9,15,.88) 70px, rgba(7,9,15,.95) 100%);
+    background: linear-gradient(to bottom, rgba(7,9,15,0) 0%, rgba(7,9,15,.88) 70px, rgba(7,9,15,.95) 100%); }
+  #pt { position: absolute; left: 72px; top: 322px; font-size: 34px; font-weight: 600; }
+  #pdica { position: absolute; left: 72px; top: 368px; font-size: 18px; color: #8d99b8; }
+  #pfechar { position: absolute; right: 72px; top: 318px; margin-right: 0; }
+  .prot { position: absolute; left: 72px; font-size: 22px; font-weight: 600; color: #cfd7ee;
+    -webkit-transition: opacity .3s; transition: opacity .3s; }
+  .popts { position: absolute; left: 330px; white-space: nowrap;
+    -webkit-transition: opacity .3s; transition: opacity .3s; }
+  #pfaixa { position: absolute; left: 48px; top: 436px; width: 1184px; height: 150px; overflow: hidden; }
+  #ptrilho { position: absolute; left: 24px; top: 10px; white-space: nowrap;
+    -webkit-transition: -webkit-transform .28s; transition: transform .28s; }
+  .pi { display: inline-block; vertical-align: top; width: 192px; margin-right: 20px; }
+  .pm { width: 192px; height: 108px; border-radius: 16px; box-sizing: border-box;
+    border: 2px solid rgba(255,255,255,.14); background-color: #1a2133;
+    background-repeat: no-repeat; background-position: center center;
+    -webkit-background-size: cover; background-size: cover;
+    -webkit-transition: -webkit-transform .2s, border-color .2s, box-shadow .2s;
+    transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .pm.pad { background-image: linear-gradient(135deg, #2a3550, #07090f);
+    text-align: center; line-height: 104px; font-size: 20px; color: #cfd7ee; }
+  .pn { margin-top: 8px; width: 192px; text-align: center; font-size: 16px; color: #8d99b8;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pi.sel .pm { border-color: rgba(255,255,255,.7); }
+  .pi.foco .pm { border-color: #fff; -webkit-transform: scale(1.08); transform: scale(1.08);
+    box-shadow: 0 14px 34px -6px rgba(0,0,0,.7); }
+  .pi.sel .pn, .pi.foco .pn { color: #fff; }
+  .pi.foco .pn { font-weight: 600; }
+  .pp { display: inline-block; height: 48px; line-height: 46px; margin-right: 16px; padding: 0 28px;
+    border-radius: 24px; font-size: 22px; font-weight: 600; box-sizing: border-box; color: #e6ebf8;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    -webkit-transition: -webkit-transform .2s, background-color .2s, color .2s;
+    transition: transform .2s, background-color .2s, color .2s; }
+  .pp.sel { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.55); color: #fff; }
+  .pp.foco { background: #fff; color: #0a0e18; border-color: #fff;
+    -webkit-transform: scale(1.06); transform: scale(1.06); }
+  .po .faixa, .po .rotulo { opacity: 0; }
+  #dica { -webkit-transition: opacity .3s; transition: opacity .3s; }
+  .po #dica { opacity: 0; }
+  #pvazio { display: none; position: absolute; left: 300px; top: 462px; width: 880px;
+    font-size: 20px; line-height: 28px; color: #9aa6c4; }
 </style>
 </head>
 <body>
+<div class="bg" id="bg0"></div><div class="bg" id="bg1"></div>
 <div id="amb"></div><div id="veil"></div>
 
 <div id="ola"></div><div id="sub">O que vamos assistir?</div>
@@ -145,6 +198,19 @@
 <div id="rede"></div>
 <div id="dica"><i style="color:#ff5c5c">●</i> Todos os apps &nbsp; <i style="color:#4ade80">●</i> Config &nbsp; <i style="color:#facc15">●</i> Entradas &nbsp; <i style="color:#60a5fa">●</i> TV &nbsp; · &nbsp; 1–7 abre apps</div>
 <div id="gaveta"><h2>Todos os apps</h2><div id="gv"><div id="gl"></div></div></div>
+<div id="pers">
+  <div id="persbg"></div>
+  <div id="pt">Personalizar</div>
+  <div id="pdica"></div>
+  <div id="pfechar" class="pp">Fechar</div>
+  <div class="prot" style="top:402px;height:30px;line-height:30px">Fundo</div>
+  <div id="pfaixa"><div id="ptrilho"></div></div>
+  <div id="pvazio"></div>
+  <div class="prot" id="pl1" style="top:590px;height:48px;line-height:48px">Escurecimento</div>
+  <div class="popts" id="pesc" style="top:590px"></div>
+  <div class="prot" id="pl2" style="top:652px;height:48px;line-height:48px">Cor do app</div>
+  <div class="popts" id="pcor" style="top:652px"></div>
+</div>
 <div id="zzz"><div id="zzzh"></div></div>
 <div id="boot"><b>Meu Launcher</b><s><i></i></s></div>
 <div id="lanca"></div>
@@ -153,6 +219,12 @@
 <script>
 // ===== CONFIGURAÇÃO (edite aqui) =====
 var LAT = -22.95, LON = -45.84;   // localização para o clima
+
+// Fundos personalizados: coloque suas imagens na pasta "fundos" (ao lado deste index.html).
+// Nomeie 1.jpg, 2.jpg, 3.jpg ... (também vale .png, .jpeg, .webp) e elas aparecem sozinhas em Personalizar.
+// Dica: use imagens 1280x720 ou 1920x1080, em JPG, de preferência com menos de 1 MB cada.
+var PASTA = 'fundos/';
+var EXTRA = [];   // opcional: arquivos com nome livre dentro da pasta, ex.: ['praia.jpg', 'familia.png']
 
 var LINHAS = [
   [
@@ -169,7 +241,8 @@ var LINHAS = [
     { n: 'Navegador',     id: 'com.webos.app.browser',     ic: 'globe', url: 'https://www.google.com/webhp?igu=1' },
     { n: 'Configurações', id: 'com.palm.app.settings',     ic: 'settings' },
     { n: 'Entradas',      id: 'com.webos.app.inputpicker', ic: 'cable' },
-    { n: 'TV aberta',     id: 'com.webos.app.livetv',      ic: 'tv' }
+    { n: 'TV aberta',     id: 'com.webos.app.livetv',      ic: 'tv' },
+    { n: 'Personalizar',  pers: 1, ic: 'palette' }
   ]
 ];
 
@@ -180,6 +253,7 @@ var ICONS = {"youtube": "<svg class=\"brand\" viewBox=\"0 0 24 24\" xmlns=\"http
 var DENTRO = false;
 var ATALHO = { 403: [1, 0], 404: [1, 2], 405: [1, 3], 406: [1, 4] };  // vermelho, verde, amarelo, azul
 ICONS.grid = '<svg class="lin" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+ICONS.palette = '<svg class="lin" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".6" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".6" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>';
 var VIS = 1136;
 var itens = [], xs = [0, 0], lin = 0, col = 0;
 
@@ -332,6 +406,189 @@ function gaveta() {
   })) { msg('Lista de apps só funciona na TV real.'); }
 }
 
+// ===== PERSONALIZAR: fundo (suas imagens da pasta), escurecimento e cor do app =====
+var NIV_ESC = [0.6, 0.82, 1], NIV_COR = [0, 0.28, 0.55];
+var NOMES_ESC = ['Leve', 'Médio', 'Forte'], NOMES_COR = ['Nenhuma', 'Suave', 'Forte'];
+var EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'], MAXF = 30;
+var PDICA = 'Esquerda/Direita troca  ·  Cima/Baixo muda de linha  ·  OK ou Voltar fecha';
+var fundos = [], fundosOk = false;
+var fSel = '', fEsc = 1, fCor = 1, bgOn = false, bgCam = 0, bgTok = 0;
+var pOn = false, pLin = 0, pIdx = 0, pxs = 0, pTh = [], pEsc = [], pCor = [], pT0 = 0, pAv = null;
+
+function $(id) { return document.getElementById(id); }
+
+function lePers() {
+  try {
+    var o = JSON.parse(localStorage.getItem('pers') || 'null');
+    if (o) {
+      fSel = typeof o.f === 'string' ? o.f : '';
+      if (typeof o.e === 'number' && o.e >= 0 && o.e <= 2) { fEsc = o.e; }
+      if (typeof o.c === 'number' && o.c >= 0 && o.c <= 2) { fCor = o.c; }
+    }
+  } catch (e) {}
+}
+function salvaPers() {
+  try { localStorage.setItem('pers', JSON.stringify({ f: fSel, e: fEsc, c: fCor })); } catch (e) {}
+}
+function pavisa(t) {
+  var h = $('pdica');
+  h.textContent = t; h.style.color = '#ff8a8a';
+  clearTimeout(pAv);
+  pAv = setTimeout(function () { h.textContent = PDICA; h.style.color = ''; }, 3500);
+}
+
+// escurecimento e cor do app só valem quando há uma imagem de fundo
+function aplicaNiveis() {
+  $('veil').style.opacity = bgOn ? NIV_ESC[fEsc] : 1;
+  $('amb').style.opacity = bgOn ? NIV_COR[fCor] : 1;
+}
+// troca o fundo com transição suave ('' = padrão, só a cor do app)
+function aplicaFundo(src, quieto) {
+  var tok = ++bgTok, m;
+  fSel = src || '';
+  if (!src) {
+    $('bg0').style.opacity = 0; $('bg1').style.opacity = 0;
+    bgOn = false; aplicaNiveis(); return;
+  }
+  m = new Image();
+  m.onload = function () {
+    if (tok !== bgTok) { return; }
+    var novo = $('bg' + (1 - bgCam)), velho = $('bg' + bgCam);
+    novo.style.backgroundImage = 'url("' + encodeURI(src) + '")';
+    novo.style.opacity = 1; velho.style.opacity = 0;
+    bgCam = 1 - bgCam; bgOn = true; aplicaNiveis();
+  };
+  m.onerror = function () {
+    if (tok !== bgTok) { return; }
+    if (quieto) { fSel = ''; salvaPers(); } else { pavisa('Não consegui abrir essa imagem.'); }
+  };
+  m.src = encodeURI(src);
+}
+
+// procura as imagens da pasta (a TV não lista pastas, então testamos 1.jpg, 2.jpg... e a lista EXTRA)
+function achaImg(src, ok, no) {
+  var m = new Image();
+  m.onload = function () { m.onload = m.onerror = null; ok(); };
+  m.onerror = function () { m.onload = m.onerror = null; no(); };
+  m.src = src;
+}
+function achaNum(n, cb) {
+  var k = 0;
+  (function tenta() {
+    if (k >= EXTS.length) { cb(null); return; }
+    var s = PASTA + n + '.' + EXTS[k++];
+    achaImg(s, function () { cb(s); }, tenta);
+  })();
+}
+function procuraFundos(fim) {
+  var achados = [], falta = MAXF + EXTRA.length, i;
+  function volta(ordem, src) {
+    if (src) { achados[ordem] = src; }
+    falta--;
+    if (falta === 0) {
+      fundos = [];
+      for (var q = 0; q < achados.length; q++) { if (achados[q]) { fundos.push(achados[q]); } }
+      fundosOk = true;
+      if (fim) { fim(); }
+    }
+  }
+  for (i = 1; i <= MAXF; i++) { (function (n) { achaNum(n, function (s) { volta(n, s); }); })(i); }
+  for (i = 0; i < EXTRA.length; i++) {
+    (function (k2) {
+      var s = PASTA + EXTRA[k2];
+      achaImg(s, function () { volta(MAXF + 1 + k2, s); }, function () { volta(MAXF + 1 + k2, null); });
+    })(i);
+  }
+}
+
+// ----- tela Personalizar -----
+function setEsc(n) { fEsc = n; aplicaNiveis(); salvaPers(); }
+function setCor(n) { fCor = n; aplicaNiveis(); salvaPers(); }
+function escolheF() { aplicaFundo(pIdx ? fundos[pIdx - 1] : '', false); salvaPers(); }
+
+function personalizar() {
+  pOn = true; pLin = 0; pT0 = new Date().getTime();
+  document.body.className = 'po';
+  $('pers').style.display = 'block';
+  $('pdica').textContent = PDICA; $('pdica').style.color = '';
+  montaP();
+  if (!fundosOk) { procuraFundos(function () { if (pOn) { montaP(); } }); }
+}
+function montaP() {
+  var tr = $('ptrilho'), v = $('pvazio'), k, d, im, nm;
+  tr.innerHTML = ''; pTh = []; pIdx = 0; pxs = 0;
+  for (k = 0; k <= fundos.length; k++) {
+    d = document.createElement('div'); d.className = 'pi';
+    im = document.createElement('div'); nm = document.createElement('div'); nm.className = 'pn';
+    if (k === 0) { im.className = 'pm pad'; im.textContent = 'Cor do app'; nm.textContent = 'Padrão'; }
+    else {
+      im.className = 'pm'; im.style.backgroundImage = 'url("' + encodeURI(fundos[k - 1]) + '")';
+      nm.textContent = fundos[k - 1].replace(PASTA, '');
+      if (fundos[k - 1] === fSel) { pIdx = k; }
+    }
+    d.appendChild(im); d.appendChild(nm); tr.appendChild(d); pTh.push(d);
+    (function (n) { d.onclick = function () { pLin = 0; pIdx = n; escolheF(); pintaP(); }; })(k);
+  }
+  if (!fundosOk) { v.textContent = 'Procurando suas imagens...'; v.style.display = 'block'; }
+  else if (!fundos.length) {
+    v.textContent = 'Nenhuma imagem na pasta “fundos” ainda. Coloque suas fotos lá, com os nomes 1.jpg, 2.jpg, 3.jpg… e instale o app de novo.';
+    v.style.display = 'block';
+  } else { v.style.display = 'none'; }
+  pintaP();
+}
+function pintaP() {
+  var k, e, l, r, sem = !fSel, tr = $('ptrilho');
+  for (k = 0; k < pTh.length; k++) {
+    pTh[k].className = 'pi' + (k === pIdx ? (pLin === 0 ? ' foco' : ' sel') : '');
+  }
+  e = pTh[pIdx];
+  if (e) {
+    l = e.offsetLeft; r = l + e.offsetWidth;
+    if (l - pxs < 0) { pxs = l; }
+    if (r - pxs > 1136) { pxs = r - 1136; }
+  }
+  tr.style.webkitTransform = 'translateX(' + (-pxs) + 'px)';
+  tr.style.transform = 'translateX(' + (-pxs) + 'px)';
+  for (k = 0; k < 3; k++) {
+    pEsc[k].className = 'pp' + (k === fEsc ? (pLin === 1 ? ' foco' : ' sel') : '');
+    pCor[k].className = 'pp' + (k === fCor ? (pLin === 2 ? ' foco' : ' sel') : '');
+  }
+  $('pl1').className = 'prot' + (sem ? ' off' : ''); $('pesc').className = 'popts' + (sem ? ' off' : '');
+  $('pl2').className = 'prot' + (sem ? ' off' : ''); $('pcor').className = 'popts' + (sem ? ' off' : '');
+}
+function fechaP() {
+  pOn = false; document.body.className = ''; $('pers').style.display = 'none';
+  msg(''); atualizaFoco();
+}
+function teclaP(k) {
+  var d;
+  if (k === 13 && new Date().getTime() - pT0 < 400) { return; }
+  if (k === 461 || k === 8 || k === 27 || k === 10009 || k === 13) { fechaP(); return; }
+  if (k === 38 && pLin > 0) { pLin--; }
+  else if (k === 40 && pLin < 2) { pLin++; }
+  else if (k === 37 || k === 39) {
+    d = (k === 39) ? 1 : -1;
+    if (pLin === 0) { if (pIdx + d >= 0 && pIdx + d < pTh.length) { pIdx += d; escolheF(); } }
+    else if (pLin === 1) { if (fEsc + d >= 0 && fEsc + d <= 2) { setEsc(fEsc + d); } }
+    else { if (fCor + d >= 0 && fCor + d <= 2) { setCor(fCor + d); } }
+  } else { return; }
+  pintaP();
+}
+(function () {
+  var k, b;
+  for (k = 0; k < 3; k++) {
+    b = document.createElement('div'); b.className = 'pp'; b.textContent = NOMES_ESC[k];
+    $('pesc').appendChild(b); pEsc.push(b);
+    (function (n, el) { el.onclick = function () { pLin = 1; setEsc(n); pintaP(); }; })(k, b);
+    b = document.createElement('div'); b.className = 'pp'; b.textContent = NOMES_COR[k];
+    $('pcor').appendChild(b); pCor.push(b);
+    (function (n, el) { el.onclick = function () { pLin = 2; setCor(n); pintaP(); }; })(k, b);
+  }
+  $('pfechar').onclick = fechaP;
+})();
+lePers();
+if (fSel) { aplicaFundo(fSel, true); } else { aplicaNiveis(); }
+
 // descanso de tela: relógio flutuante depois de 3 min parado
 var zt = null, dorm = false;
 function mover() {
@@ -340,7 +597,7 @@ function mover() {
   d.style.top = (40 + Math.floor(Math.random() * 480)) + 'px';
 }
 function dormir() {
-  if (emAberto || gOn || busy) { reiniciaZ(); return; }
+  if (emAberto || gOn || pOn || busy) { reiniciaZ(); return; }
   dorm = true; document.getElementById('zzz').style.display = 'block'; mover();
 }
 function acordar() { dorm = false; document.getElementById('zzz').style.display = 'none'; }
@@ -387,6 +644,7 @@ function disparar() {
   busy = true;
   try { localStorage.setItem('foco', '[' + lin + ',' + col + ']'); } catch (e) {}
   el.className += ' press';
+  if (a.pers) { setTimeout(function () { busy = false; atualizaFoco(); personalizar(); }, 160); return; }
   o.style.left = (r.left + r.width / 2) + 'px';
   o.style.top = (r.top + r.height / 2) + 'px';
   o.style.backgroundColor = a.c || '#ffffff';
@@ -402,6 +660,7 @@ document.addEventListener('keydown', function (e) {
   if (k === 461 || k === 8) { e.preventDefault(); }
   var sono = dorm; reiniciaZ(); if (dorm) { acordar(); }
   if (sono || busy) { return; }
+  if (pOn) { teclaP(k); return; }
   if (gOn) { teclaG(k); return; }
   if (emAberto) { if (k === 461 || k === 8 || k === 27 || k === 10009) { fechar(); } return; }
   var nk = (k >= 49 && k <= 55) ? [0, k - 49] : ATALHO[k];
@@ -491,8 +750,8 @@ for (var q1 = 0; q1 < itens.length; q1++) {
   for (var w1 = 0; w1 < itens[q1].length; w1++) {
     (function (q, w) {
       var e = itens[q][w];
-      e.onmousemove = function () { if (!busy && !emAberto && !gOn && (lin !== q || col !== w)) { lin = q; col = w; atualizaFoco(); } };
-      e.onclick = function () { if (!busy && !emAberto && !gOn) { lin = q; col = w; atualizaFoco(); disparar(); } };
+      e.onmousemove = function () { if (!busy && !emAberto && !gOn && !pOn && (lin !== q || col !== w)) { lin = q; col = w; atualizaFoco(); } };
+      e.onclick = function () { if (!busy && !emAberto && !gOn && !pOn) { lin = q; col = w; atualizaFoco(); disparar(); } };
     })(q1, w1);
   }
 }
